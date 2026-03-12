@@ -18,11 +18,12 @@ Adds/replaces hotkeys that copies player location and targeted block location.
 
 - Keybinds
   - Replace the **F3 + C** debug key with the custom player location copy
-  - A keybind for copying the location of the block you're looking at and a keybind for opening the config screen (with support for the F3 modifier)
+  - A custom keybind for copying the location of the block you're looking at and a custom keybind for opening the config screen (with support for the F3 modifier)
+    - **Requires [Fabric API](https://modrinth.com/mod/fabric-api) on Fabric**
 
 - Output
   - Copy to clipboard or send locations directly in chat
-  - Customizable messages for clipboard and chat 
+  - Customizable messages for clipboard and chat
   - Chat Color support (&a for green, &c for red, etc.)
 
 

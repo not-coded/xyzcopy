@@ -158,6 +158,8 @@ publishMods {
     val mcVersions = mod.prop("mc_targets").split(",")
 
     changelog = rootProject.file("CHANGES.md").readText()
+    if(isFabric) changelog = "## [Fabric API](https://modrinth.com/mod/fabric-api) is required for Custom Keybinds!\n\n" + changelog.get()
+
 
     modLoaders.add(loader)
     if(isFabric) modLoaders.add("quilt")
