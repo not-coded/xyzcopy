@@ -12,19 +12,19 @@ Adds/replaces hotkeys that copies player location and targeted block location.
 
 ## Features
 - Player Location Copy
-  - Copy the current position with **%x**, **%y**, **%z**, **%yaw**, **%pitch** and **%dimension** placeholders
+  - Copy the current position with <font color="#f54242">**%x**</font>, <font color="#42f554">**%y**</font>, <font color="#4287f5">**%z**</font>, **%yaw**, **%pitch** and **%dimension** placeholders
 - Block Location Copy
-  - Copy the location of the block you're looking at with **%x**, **%y**, **%z**, **%block** and **%dimension** placeholders
+  - Copy the location of the block you're looking at with <font color="#f54242">**%x**</font>, <font color="#42f554">**%y**</font>, <font color="#4287f5">**%z**</font>, **%block** and **%dimension** placeholders
 
 - Keybinds
-  - Replace the **F3 + C** debug key with the custom player location copy
+  - Replace the <font color="#676767">**F3 + C**</font> debug key with the custom player location copy
   - A custom keybind for copying the location of the block you're looking at and a custom keybind for opening the config screen (with support for the F3 modifier)
     - **Requires [Fabric API](https://modrinth.com/mod/fabric-api) on Fabric**
 
 - Output
   - Copy to clipboard or send locations directly in chat
   - Customizable messages for clipboard and chat
-  - Chat Color support (&a for green, &c for red, etc.)
+  - Chat Color support (<font color="#42f554">**&a**</font> for green, <font color="#f54242">**&c**</font> for red, etc.)
 
 
 ## Building
