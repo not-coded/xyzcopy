@@ -22,6 +22,8 @@ stonecutter {
             for (version in versions) vers("$version-$loader", version)
         }
 
+
+        // TODO: 26.1 (requires seperate build script)
         mc("fabric", "1.16.5", "1.17.1", "1.19", "1.19.4", "1.20.1", "1.21.9", "1.21.11")
         mc("forge", "1.16.5", "1.17.1", "1.18.2", "1.19", "1.19.4", "1.20.1", "1.20.6", "1.21.6", "1.21.9", "1.21.11")
         mc("neoforge", "1.20.4", "1.20.6", "1.21.9", "1.21.11")
