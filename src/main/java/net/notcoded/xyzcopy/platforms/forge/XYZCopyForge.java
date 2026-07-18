@@ -123,7 +123,10 @@ public class XYZCopyForge {
 
         @Override
         public boolean isModLoaded(String modId) {
-            return ModList.get().isLoaded(modId);
+            //? if >=26.1 {
+            return ModList.isLoaded(modId);
+            //?} else {
+            /^return ModList.get().isLoaded(modId);^///?}
         }
 
         @Override

@@ -1,9 +1,6 @@
-import com.sun.imageio.plugins.jpeg.JPEG.vendor
 import dev.kikugie.stonecutter.data.deserialization.SCList
 import dev.kikugie.stonecutter.data.deserialization.SCPrimitive
-import jdk.jfr.internal.JVM.exclude
 import me.modmuss50.mpp.ReleaseType
-import org.gradle.internal.impldep.org.jsoup.nodes.Entities
 
 plugins {
     id("loom-plugin-chooser")
@@ -14,11 +11,12 @@ val modVersion = property("mod.version") as String
 val modId = property("mod.id") as String
 val mcCompat = property("mod.mc_compat") as String
 val versionName = property("mod.version_name") as String
+val obfuscated = sc.current.version.startsWith("1.")
 val clothSep = if (sc.current.version == "1.16.5") "-" else "_"
 
 version = "$modVersion+$versionName-forge"
 group = property("mod.group") as String
-Entities.EscapeMode.base.archivesName = modId
+base.archivesName = modId
 
 val requiredJava: JavaVersion = when {
     sc.current.parsed >= "26.1"    -> JavaVersion.VERSION_25
@@ -31,13 +29,20 @@ val requiredJava: JavaVersion = when {
 repositories {
     maven("https://maven.shedaniel.me/")
     maven("https://maven.minecraftforge.net/")
+    exclusiveContent {
+        forRepository { maven("https://api.modrinth.com/maven") }
+        filter { includeGroup("maven.modrinth") }
+    }
 }
 
 dependencies {
     minecraft("com.mojang:minecraft:${sc.current.version}")
-    mappings(loom.officialMojangMappings())
+    if (obfuscated) mappings(loom.officialMojangMappings())
     "forge"("net.minecraftforge:forge:${sc.current.version}-${property("deps.forge_loader")}")
-    modImplementation("me.shedaniel.cloth:cloth-config-forge:${property("deps.cloth_config")}")
+    // shedaniel stopped shipping Forge builds after 1.21.x; 26.x+ uses the
+    // community port (https://modrinth.com/mod/cloth-config-forge)
+    val clothGroup = if (obfuscated) "me.shedaniel.cloth" else "maven.modrinth"
+    modImplementation("$clothGroup:cloth-config-forge:${property("deps.cloth_config")}")
 }
 
 loom {
@@ -81,7 +86,7 @@ tasks {
     }
     register<Copy>("buildAndCollect") {
         group = "build"
-        from(named("remapJar"), named("remapSourcesJar"))
+        from(named(if (obfuscated) "remapJar" else "jar"), named(if (obfuscated) "remapSourcesJar" else "sourcesJar"))
         into(rootProject.layout.buildDirectory.file("libs/$modVersion/forge"))
     }
 }
@@ -95,7 +100,7 @@ val mcReleases = (sc.properties.raw("mod", "mc_releases") as SCList)
     .map { (it as SCPrimitive).content.toString() }
 
 publishMods {
-    file = tasks.named<AbstractArchiveTask>("remapJar").flatMap { it.archiveFile }
+    file = tasks.named<AbstractArchiveTask>(if (obfuscated) "remapJar" else "jar").flatMap { it.archiveFile }
     type = ReleaseType.STABLE
     displayName = "Forge | $versionName [v$modVersion]"
     version = project.version.toString()
