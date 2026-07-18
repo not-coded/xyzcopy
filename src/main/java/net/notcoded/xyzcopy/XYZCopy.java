@@ -7,8 +7,8 @@ import net.minecraft.client.KeyMapping;
 //? if 1.21.9 {
 //import net.minecraft.resources.ResourceLocation;
 //?} elif >=1.21.11 {
-/*import net.minecraft.resources.Identifier;
-*///?}
+import net.minecraft.resources.Identifier;
+//?}
 import net.notcoded.xyzcopy.config.ModClothConfig;
 import net.notcoded.xyzcopy.config.ModConfig;
 import net.notcoded.xyzcopy.platforms.ModPlatform;
@@ -22,17 +22,17 @@ public class XYZCopy {
     public static ModPlatform platform;
 
     //? if >=1.21.9 {
-    /*public static final KeyMapping.Category category = new KeyMapping.Category(
+    public static final KeyMapping.Category category = new KeyMapping.Category(
             //? if 1.21.9 {
             //ResourceLocation
             //?} elif >=1.21.11 {
-            /^Identifier
-            ^///?}
+            Identifier
+            //?}
                     .fromNamespaceAndPath("xyzcopy", "keybind")
     );
-    *///?} else {
-    private static final String category = "key.category.xyzcopy.keybind";
-    //?}
+    //?} else {
+    /*private static final String category = "key.category.xyzcopy.keybind";
+    *///?}
 
     public static KeyMapping openConfigKeybind = new KeyMapping("xyzcopy.keybind.open_config", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, category);
 

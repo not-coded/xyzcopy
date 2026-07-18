@@ -1,2 +1,2 @@
 changes:
-- initial release
+- 26.x support

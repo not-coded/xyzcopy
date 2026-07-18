@@ -1,0 +1,58 @@
+name: build (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      publish:
+        description: Also upload every target to Modrinth and CurseForge.
+        type: boolean
+        default: false
+    secrets:
+      MODRINTH_API_KEY:
+        required: false
+      CURSEFORGE_TOKEN:
+        required: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v5
+      # One JDK for everything: the buildscripts pin a Java 25 toolchain and set
+      # options.release per target, so javac emits the right bytecode level (8 for
+      # 1.16.5, 17 for 1.18-1.20.4, ...) without a JDK per Minecraft version.
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: setup gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: build all targets
+        run: ./gradlew chiseledBuild --continue --stacktrace --build-cache --no-configuration-cache
+
+      # -PpublishRelease is what flips publishMods out of dry-run mode. Without this step
+      # (or without that flag) nothing is ever uploaded.
+      - name: publish all targets
+        if: inputs.publish
+        env:
+          MODRINTH_API_KEY: ${{ secrets.MODRINTH_API_KEY }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: ./gradlew chiseledPublish -PpublishRelease --stacktrace --build-cache --no-configuration-cache
+
+      - name: capture build artifacts
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: xyzcopy-jars
+          path: build/libs/**/*.jar
+          if-no-files-found: warn

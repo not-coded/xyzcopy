@@ -1,0 +1,49 @@
+# Tag-triggered release: verifies the tag matches mod.version, builds every target and
+# uploads them to Modrinth/CurseForge. The jars are also kept as workflow artifacts.
+#
+# Requires two repository secrets: MODRINTH_API_KEY and CURSEFORGE_TOKEN.
+# Tag either `1.0.0` or `v1.0.0` — both are accepted as long as the number matches
+# mod.version in stonecutter.properties.toml.
+
+name: release
+
+on:
+  push:
+    tags:
+      - '*'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: validate tag
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+
+      # Guards against tagging a commit whose mod.version was never bumped, which would
+      # otherwise publish a release under the previous version number.
+      - name: check tag matches mod.version
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME#v}"
+          version="$(sed -n 's/^mod\.version[[:space:]]*=[[:space:]]*"\(.*\)"/\1/p' stonecutter.properties.toml)"
+          if [ -z "$version" ]; then
+            echo "::error::could not read mod.version from stonecutter.properties.toml"
+            exit 1
+          fi
+          if [ "$tag" != "$version" ]; then
+            echo "::error::tag '${GITHUB_REF_NAME}' does not match mod.version '${version}'"
+            exit 1
+          fi
+          echo "tag '${GITHUB_REF_NAME}' matches mod.version '${version}'"
+
+  publish:
+    name: build and publish
+    needs: validate
+    uses: ./.github/workflows/build_reusable.yml
+    with:
+      publish: true
+    secrets: inherit

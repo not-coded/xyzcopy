@@ -25,6 +25,11 @@
 .VolumeIcon.icns
 .com.apple.timemachine.donotpresent
 
+# shhhh ai
+.ai
+.claude
+.codex
+
 # Directories potentially created on remote AFP share
 .AppleDB
 .AppleDesktop
@@ -96,3 +101,6 @@ run/
 
 .architectury-transformer\debug.log
 .architectury-transformer/debug.log
+
+# superpowers
+docs/superpowers/

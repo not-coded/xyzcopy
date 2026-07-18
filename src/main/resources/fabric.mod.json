@@ -38,6 +38,6 @@
   },
   "recommends": {
     "modmenu": "*",
-    "fabric-key-binding-api-v1": "*"
+    "${keyBindingApi}": "*"
   }
 }

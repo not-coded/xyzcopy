@@ -1,8 +1,15 @@
 plugins {
     `kotlin-dsl`
-    kotlin("jvm") version "2.1.10"
 }
-
 repositories {
+    gradlePluginPortal()
     mavenCentral()
+}
+gradlePlugin {
+    plugins {
+        register("loom-plugin-chooser") {
+            id = "loom-plugin-chooser"
+            implementationClass = "LoomPluginChooser"
+        }
+    }
 }

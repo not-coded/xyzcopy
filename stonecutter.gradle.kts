@@ -1,49 +1,31 @@
 plugins {
     id("dev.kikugie.stonecutter")
-    id("dev.architectury.loom") version "1.14-SNAPSHOT" apply false
-    id("architectury-plugin") version "3.5-SNAPSHOT" apply false
-    id("com.gradleup.shadow") version "9.4.1" apply false
-    id("me.modmuss50.mod-publish-plugin") version "1.1.0" apply false
-}
-stonecutter active "1.16.5-fabric" /* [SC] DO NOT EDIT */
-
-// Builds every version into `build/libs/{mod.version}/{loader}`
-stonecutter registerChiseled tasks.register("chiseledBuild", stonecutter.chiseled) {
-    group = "project"
-    ofTask("buildAndCollect")
-}
-stonecutter registerChiseled tasks.register("chiseledPublishMods", stonecutter.chiseled) {
-    group = "project"
-    ofTask("publishMods")
-}
-stonecutter registerChiseled tasks.register("chiseledRunAllClients", stonecutter.chiseled) {
-    group = "project"
-    ofTask("runClient")
+    alias(libs.plugins.architectury.loom).apply(false)
+    alias(libs.plugins.architectury.loom.no.remap).apply(false)
 }
 
+stonecutter active file(".sc_active_version")
 
+stonecutter parameters {
+    val (version, loader) = current.project.split('-', limit = 2)
 
-// Builds loader-specific versions into `build/libs/{mod.version}/{loader}`
-for (it in stonecutter.tree.branches) {
-    if (it.id.isEmpty()) continue
-    val loader = it.id.upperCaseFirst()
-    stonecutter registerChiseled tasks.register("chiseledBuild$loader", stonecutter.chiseled) {
-        group = "project"
-        versions { branch, _ -> branch == it.id }
-        ofTask("buildAndCollect")
+    properties {
+        tags(version, loader)
+    }
+
+    constants {
+        match(loader, "fabric", "forge", "neoforge")
     }
 }
 
-/*
-// Runs active versions for each loader
-for (it in stonecutter.tree.nodes) {
-    if (it.metadata != stonecutter.current || it.branch.id.isEmpty()) continue
-    val types = listOf("Client", "Server")
-    val loader = it.branch.id.upperCaseFirst()
-    for (type in types) it.tasks.register("runActive$type$loader") {
-        group = "project"
-        dependsOn("run$type")
-    }
+// there is no chiseledBuild task anymore
+tasks.register("chiseledBuild") {
+    group = "project"
+    dependsOn(stonecutter.tasks.named("buildAndCollect").map { it.values })
 }
 
- */
+// Runs as a Dry run unless -PpublishRelease is specified
+tasks.register("chiseledPublish") {
+    group = "publishing"
+    dependsOn(stonecutter.tasks.named("publishMods").map { it.values })
+}

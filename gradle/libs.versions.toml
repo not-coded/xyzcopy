@@ -1,0 +1,12 @@
+# Stonecutter and the foojay resolver are declared in settings.gradle.kts instead —
+# Gradle can't resolve catalog accessors inside a settings `plugins {}` block.
+[versions]
+architectury-loom = "1.17-SNAPSHOT"
+neoforge-moddev = "2.0.140"
+mod-publish = "2.1.1"
+
+[plugins]
+architectury-loom = { id = "dev.architectury.loom", version.ref = "architectury-loom" }
+architectury-loom-no-remap = { id = "dev.architectury.loom-no-remap", version.ref = "architectury-loom" }
+neoforge-moddev = { id = "net.neoforged.moddev", version.ref = "neoforge-moddev" }
+mod-publish = { id = "me.modmuss50.mod-publish-plugin", version.ref = "mod-publish" }
