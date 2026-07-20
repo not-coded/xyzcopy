@@ -4,7 +4,7 @@
   "version": "${version}",
 
   "name": "XYZ Copy",
-  "description": "Adds/replaces hotkeys that copies player location and targeted block location.",
+  "description": "Adds/replaces hotkeys that copy player location and targeted block location.",
   "authors": [
     "NotCoded"
   ],
@@ -38,6 +38,6 @@
   },
   "recommends": {
     "modmenu": "*",
-    "fabric-key-binding-api-v1": "*"
+    "${keyBindingApi}": "*"
   }
 }

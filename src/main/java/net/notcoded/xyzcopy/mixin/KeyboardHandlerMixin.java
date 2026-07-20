@@ -39,13 +39,13 @@ public abstract class KeyboardHandlerMixin {
         if (this.debugCrashKeyTime > 0L && this.debugCrashKeyTime < Util.getMillis() - 100L) return;
         ModConfig config = XYZCopy.config;
 
-        if(XYZCopy.config.location.useKeybindWithF3 && i == XYZCopy.copyLocationKeybind.key.getValue()) {
+        if(config.location.useKeybindWithF3 && i == ((KeyMappingAccessor) XYZCopy.copyLocationKeybind).getKey().getValue()) {
             cir.setReturnValue(true);
             LocationUtil.copyLocation();
             return;
         }
 
-        if(XYZCopy.config.block.useKeybindWithF3 && i == XYZCopy.copyBlockKeybind.key.getValue()) {
+        if(config.block.useKeybindWithF3 && i == ((KeyMappingAccessor) XYZCopy.copyBlockKeybind).getKey().getValue()) {
             cir.setReturnValue(true);
             LocationUtil.copyBlockLocation();
             return;

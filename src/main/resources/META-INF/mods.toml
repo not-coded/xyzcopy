@@ -9,7 +9,7 @@ modId = "xyzcopy"
 version = "${version}"
 displayName = "XYZCopy"
 authors = "NotCoded"
-description = "Adds/replaces hotkeys that copies player location and targeted block location."
+description = "Adds/replaces hotkeys that copy player location and targeted block location."
 logoFile = "icon.png"
 logoBlur = false
 

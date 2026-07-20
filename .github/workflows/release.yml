@@ -1,0 +1,40 @@
+name: release
+
+on:
+  push:
+    tags:
+      - '*'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: validate tag
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+
+      - name: check tag matches mod.version
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME#v}"
+          version="$(sed -n 's/^mod\.version[[:space:]]*=[[:space:]]*"\(.*\)"/\1/p' stonecutter.properties.toml)"
+          if [ -z "$version" ]; then
+            echo "::error::could not read mod.version from stonecutter.properties.toml"
+            exit 1
+          fi
+          if [ "$tag" != "$version" ]; then
+            echo "::error::tag '${GITHUB_REF_NAME}' does not match mod.version '${version}'"
+            exit 1
+          fi
+          echo "tag '${GITHUB_REF_NAME}' matches mod.version '${version}'"
+
+  publish:
+    name: build and publish
+    needs: validate
+    uses: ./.github/workflows/build_reusable.yml
+    with:
+      publish: true
+    secrets: inherit

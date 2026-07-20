@@ -44,13 +44,7 @@ public class LocationUtil {
                                 .toString()
                 );
 
-        if(sendInChat) {
-            client.gui.getChat().addMessage(VersionUtil.getTranslatableText(config.location.copyMessage.replaceAll("&", "§")));
-            client.gui.getChat().addMessage(VersionUtil.getTranslatableText(locationTemplate));
-        } else {
-            client.gui.getChat().addMessage(VersionUtil.getTranslatableText(config.location.copyMessageClipboard.replaceAll("&", "§")));
-            client.keyboardHandler.setClipboard(locationTemplate);
-        }
+        handleLocation(config.location.copyMessage, config.location.copyMessageClipboard, locationTemplate, sendInChat);
     }
 
     public static void copyBlockLocation() {
@@ -63,13 +57,13 @@ public class LocationUtil {
         if(client.player == null) return;
 
         float f3DebugRange = 20.0F; // the F3 Debug screen uses 20 block reach
-        BlockHitResult hitResult = (BlockHitResult) client.player.pick(f3DebugRange, 0.0F, XYZCopy.config.block.includeFluids);
+        BlockHitResult hitResult = (BlockHitResult) client.player.pick(f3DebugRange, 0.0F, config.block.includeFluids);
         if(hitResult == null || hitResult.getType() == null) return;
         if(hitResult.getType() != HitResult.Type.BLOCK) return;
 
         String block = null;
 
-        if(XYZCopy.config.block.includeFluids) {
+        if(config.block.includeFluids) {
             FluidState fluidState = VersionUtil.getLevel(client.player).getFluidState(hitResult.getBlockPos());
             //? if <1.19.4 {
             block = String.valueOf(Registry.FLUID.getKey(fluidState.getType()));
@@ -101,12 +95,17 @@ public class LocationUtil {
                         .toString()
                 );
 
+        handleLocation(config.block.copyMessage, config.block.copyMessageClipboard, locationTemplate, sendInChat);
+    }
+
+    private static void handleLocation(String copyMessage, String clipboardMessage, String location, boolean sendInChat) {
+        Minecraft client = Minecraft.getInstance();
         if(sendInChat) {
-            client.gui.getChat().addMessage(VersionUtil.getTranslatableText(config.block.copyMessage.replaceAll("&", "§")));
-            client.gui.getChat().addMessage(VersionUtil.getTranslatableText(locationTemplate));
+            VersionUtil.sendChatMessage(VersionUtil.getTranslatableText(copyMessage.replace("&", "§")));
+            VersionUtil.sendChatMessage(VersionUtil.getTranslatableText(location));
         } else {
-            client.gui.getChat().addMessage(VersionUtil.getTranslatableText(config.block.copyMessageClipboard.replaceAll("&", "§")));
-            client.keyboardHandler.setClipboard(locationTemplate);
+            VersionUtil.sendChatMessage(VersionUtil.getTranslatableText(clipboardMessage.replace("&", "§")));
+            client.keyboardHandler.setClipboard(location);
         }
     }
 }

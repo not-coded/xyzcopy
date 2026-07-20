@@ -1,5 +1,6 @@
 package net.notcoded.xyzcopy.util;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
@@ -9,6 +10,17 @@ import net.minecraft.network.chat.TranslatableComponent;
 //?}
 
 public class VersionUtil {
+
+    public static void sendChatMessage(Component message) {
+        Minecraft client = Minecraft.getInstance();
+        //? if >=26.2 {
+        /*client.gui.chatListener().handleSystemMessage(message, false);
+        *///?} elif >=26.1 {
+        /*client.getChatListener().handleSystemMessage(message, false);
+        *///?} else {
+        client.gui.getChat().addMessage(message);
+        //?}
+    }
     public static float getYRot(LocalPlayer player) {
         //? if 1.16.5 {
         return player.yRot;

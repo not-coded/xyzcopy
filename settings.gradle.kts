@@ -3,34 +3,43 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
         maven("https://maven.fabricmc.net/")
-        maven("https://maven.architectury.dev")
-        maven("https://maven.minecraftforge.net")
         maven("https://maven.neoforged.net/releases/")
+        maven("https://maven.minecraftforge.net")
+        maven("https://maven.architectury.dev")
+        maven("https://maven.kikugie.dev/releases")
         maven("https://maven.kikugie.dev/snapshots")
+        maven("https://maven.parchmentmc.org")
     }
 }
 
 plugins {
-    id("dev.kikugie.stonecutter") version "0.6.1"
+    id("dev.kikugie.stonecutter") version "0.9.6"
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
 stonecutter {
-    centralScript = "build.gradle.kts"
-    kotlinController = true
-    shared {
-        fun mc(loader: String, vararg versions: String) {
-            for (version in versions) vers("$version-$loader", version)
+    create(rootProject) {
+        fun mc(project: String, vararg loaders: String, version: String = project) {
+            for (loader in loaders) version("$project-$loader", version).buildscript("build.$loader.gradle.kts")
         }
 
-
-        // TODO: 26.1 (requires seperate build script)
-        mc("fabric", "1.16.5", "1.17.1", "1.19", "1.19.4", "1.20.1", "1.21.9", "1.21.11")
-        mc("forge", "1.16.5", "1.17.1", "1.18.2", "1.19", "1.19.4", "1.20.1", "1.20.6", "1.21.6", "1.21.9", "1.21.11")
-        mc("neoforge", "1.20.4", "1.20.6", "1.21.9", "1.21.11")
+        mc("1.16.5", "fabric", "forge")
+        mc("1.17.1", "fabric", "forge")
+        mc("1.18.2", "forge")
+        mc("1.19", "fabric", "forge")
+        mc("1.19.4", "fabric", "forge")
+        mc("1.20.1", "fabric", "forge")
+        mc("1.21.6", "forge")
+        mc("1.20.4", "neoforge")
+        mc("1.20.6", "neoforge", "forge")
+        mc("1.21.9", "fabric", "neoforge", "forge")
+        mc("1.21.11", "fabric", "neoforge", "forge")
+        mc("26.1", "fabric", "neoforge", "forge")
+        mc("26.2", "fabric", "neoforge", "forge")
 
         vcsVersion = "1.16.5-fabric"
     }
-    create(rootProject)
 }
 
 rootProject.name = "xyzcopy"
+

@@ -27,7 +27,11 @@ public class MinecraftMixin {
         }
 
         while(XYZCopy.openConfigKeybind.consumeClick()) {
+            //? if >=26.2 {
+            /*Minecraft.getInstance().gui.setScreen(ModClothConfig.buildScreen(Minecraft.getInstance().gui.screen()));
+            *///?} else {
             Minecraft.getInstance().setScreen(ModClothConfig.buildScreen(Minecraft.getInstance().screen));
+            //?}
         }
     }
 }

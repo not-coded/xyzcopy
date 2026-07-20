@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/not-coded/xyzcopy/refs/heads/main/src/main/resources/icon.png" width=192 height=192 alt="XYZ Copy Logo"/>
+<img src="https://raw.githubusercontent.com/not-coded/xyzcopy/refs/heads/main/src/main/resources/icon.png" width=192 height=192 alt="XYZ Copy Logo" style="border-radius: 6px"/>
 <br>
 
 # XYZ Copy
 
-[![Supports minecraft versions from 1.16](https://notcoded.needs.rest/r/badge_minecraft_1.16plus.svg)](https://minecraft.net) [![Cloth Config API](https://raw.githubusercontent.com/intergrav/devins-badges/v3/assets/cozy/requires/cloth-config-api_vector.svg)](https://www.modrinth.com/mod/cloth-config)
+[![Supports minecraft versions from 1.16](https://raw.githubusercontent.com/not-coded/not-coded/refs/heads/main/assets/badge_minecraft_1.16plus.svg)](https://minecraft.net) [![Cloth Config API](https://raw.githubusercontent.com/intergrav/devins-badges/v3/assets/cozy/requires/cloth-config-api_vector.svg)](https://www.modrinth.com/mod/cloth-config)
 
-Adds/replaces hotkeys that copies player location and targeted block location.
+Adds/replaces hotkeys that copy player location and targeted block location.
 </div>
 
 ## Features
