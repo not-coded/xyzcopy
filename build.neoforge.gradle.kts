@@ -97,8 +97,8 @@ tasks {
     }
 }
 
-val modrinthToken = providers.environmentVariable("MODRINTH_API_KEY")
-    .orElse(providers.systemProperty("MODRINTH_API_KEY"))
+val modrinthToken = providers.environmentVariable("MODRINTH_TOKEN")
+    .orElse(providers.systemProperty("MODRINTH_TOKEN"))
 val curseforgeToken = providers.environmentVariable("CURSEFORGE_TOKEN")
     .orElse(providers.systemProperty("CURSEFORGE_TOKEN"))
 

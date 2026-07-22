@@ -7,12 +7,6 @@ on:
         description: Also upload every target to Modrinth and CurseForge.
         type: boolean
         default: false
-    secrets:
-      MODRINTH_API_KEY:
-        required: false
-      CURSEFORGE_TOKEN:
-        required: false
-
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -41,8 +35,8 @@ jobs:
       - name: publish all targets
         if: inputs.publish
         env:
-          MODRINTH_API_KEY: ${{ secrets.MODRINTH_API_KEY }}
-          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          MODRINTH_TOKEN: ${{ vars.MODRINTH_TOKEN }}
+          CURSEFORGE_TOKEN: ${{ vars.CURSEFORGE_TOKEN }}
         run: ./gradlew chiseledPublish -PpublishRelease --build-cache --no-configuration-cache
 
       - name: capture build artifacts

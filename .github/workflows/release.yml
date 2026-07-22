@@ -37,4 +37,3 @@ jobs:
     uses: ./.github/workflows/build_reusable.yml
     with:
       publish: true
-    secrets: inherit
